@@ -24,4 +24,11 @@ hs_err_pid*
 replay_pid*
 
 #Intellij
-.idea
+.idea/*
+
+#Gradle
+.gradle/
+build/
+/gradle/
+/gradlew
+/gradlew.bat
