@@ -30,4 +30,27 @@ public class GameBoard {
         }
     }
 
+    public boolean canPlace(int row, int col, int value) {
+        if (value == 0) return true;
+
+        for (int c = 0; c < 9; c++) if (boardCell[row][c] == value && c != col) {
+            return false;
+        }
+
+        for (int r = 0; r < 9; r++) if (boardCell[r][col] == value && r != row) {
+            return false;
+        }
+
+        int br = (row / 3) * 3;
+        int bc = (col / 3) * 3;
+
+        for (int r = br; r < br + 3; r++) {
+            for (int c = bc; c < bc + 3; c++) {
+                if (boardCell[r][c] == value && (r != row || c != col)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 }
