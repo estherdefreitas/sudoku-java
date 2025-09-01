@@ -1,10 +1,9 @@
 # sudoku-java
 
-
 ## Project structure
 
 ```
-sudoku-swing/
+sudoku-java/
 ├─ .git/
 ├─ build.gradle
 ├─ settings.gradle
@@ -14,22 +13,12 @@ sudoku-swing/
    │  └─ java/
    │     └─ com/dio/sudoku/
    │         ├─ Application.java                // launcher
-   │         ├─ ui/
-   │         │  └─ SudokuFrame.java    // Swing UI
-   │         ├─ model/
-   │         │  └─ GameBoard.java
-   │         ├─ solver/
-   │         │  ├─ BacktrackingSolver.java   // versão inicial
-   │         │  └─ DlxSolver.java            // implementação final (DLX)
-   │         ├─ generator/
-   │         │  └─ SudokuGenerator.java
-   │         └─ util/
-   │            └─ SudokuPrinter.java
+   │         └─ model/
+   │            └─ GameBoard.java
    └─ test/
       └─ java/
          └─ com/dio/sudoku/
-             ├─ GameBoardTest.java
-             ├─ SolverTest.java
-             └─ GeneratorTest.java
+             └─ GameBoardTest.java
+  
 
 ```
