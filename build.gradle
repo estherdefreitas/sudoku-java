@@ -14,8 +14,22 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
 }
 
+sourceSets {
+    test {
+        java {
+            srcDirs = ['src/test/java']
+            destinationDirectory = file("$buildDir/test-classes")
+        }
+        resources {
+            srcDirs = ['src/test/resources']
+        }
+    }
+}
+
 test {
     useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
 }
 
 application {
