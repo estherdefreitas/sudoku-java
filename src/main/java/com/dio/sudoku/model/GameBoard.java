@@ -2,13 +2,14 @@ package com.dio.sudoku.model;
 
 
 import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class GameBoard {
     private final int[][] boardCell;
-    private final int size;
+    public static final int size = 9;
 
-    public GameBoard(int size) {
-        this.size = size;
+    public GameBoard() {
         this.boardCell = new int[size][size];
     }
 
@@ -104,4 +105,40 @@ public class GameBoard {
         }
         return true;
     }
+
+    public GameBoard copy() {
+        GameBoard board = new GameBoard();
+        for (int row=0;row<size;row++) {
+            System.arraycopy(boardCell[row],0,board.boardCell[row],0,size);
+        }
+        return board;
+    }
+
+    public Set<Integer> candidates(int row, int col) {
+        if (boardCell[row][col] != 0) {
+            return Set.of();
+        }
+        boolean[] used = new boolean[10];
+        for (int column = 0; column < size; column++) {
+            used[boardCell[row][column]] = true;
+        }
+        for (int r = 0; r < size; r++) {
+            used[boardCell[r][col]] = true;
+        }
+        int br = (row / 3) * 3;
+        int bc = (col / 3) * 3;
+        for (int r = br; r < br + 3; r++) {
+            for (int column = bc; column < bc + 3; column++) {
+                used[boardCell[r][column]] = true;
+            }
+        }
+        Set<Integer> cand = new LinkedHashSet<>();
+        for (int v = 1; v <= 9; v++) {
+            if (!used[v]) {
+                cand.add(v);
+            }
+        }
+        return cand;
+    }
+
 }
