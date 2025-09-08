@@ -23,24 +23,18 @@ public final class Generator {
                 break;
             }
             int r = pos[0], c = pos[1];
-            int r2 = r, c2 = GameBoard.size - 1 - c;
-            int v1 = puzzle.get(r, c);
-            int v2 = puzzle.get(r2, c2);
-
-            if (v1 == 0 && v2 == 0) {
+            if (puzzle.get(r, c) == 0) {
                 continue;
             }
 
-            int old1 = v1;
-            int old2 = v2;
+            int old = puzzle.get(r, c);
             puzzle.set(r, c, 0);
-            puzzle.set(r2, c2, 0);
+
 
             if (!hasUniqueSolution(puzzle)) {
-                puzzle.set(r, c, old1);
-                puzzle.set(r2, c2, old2);
+                puzzle.set(r, c, old);
             } else {
-                holes += (r == r2 && c == c2) ? 1 : 2;
+                holes ++;
             }
         }
         return puzzle;
@@ -57,15 +51,15 @@ public final class Generator {
         return board;
     }
 
-    private void fillBlockRandom(GameBoard board, int boardRow, int boardColumn) {
+    private void fillBlockRandom(GameBoard board, int blockRow, int blockColumn) {
         List<Integer> nums = new ArrayList<>();
         for (int i = 1; i <= 9; i++) {
             nums.add(i);
         }
         Collections.shuffle(nums, random);
         int k = 0;
-        for (int row = boardRow; row < boardRow + 3; row++) {
-            for (int column = boardColumn; column < boardColumn + 3; column++) {
+        for (int row = blockRow; row < blockRow + 3; row++) {
+            for (int column = blockColumn; column < blockColumn + 3; column++) {
                 board.set(row, column, nums.get(k++));
             }
         }
@@ -100,20 +94,21 @@ public final class Generator {
     }
 
     private void permuteRowsInBand(GameBoard board, int startRow) {
-        List<Integer> idx = Arrays.asList(startRow, startRow + 1, startRow + 2);
+        List<Integer> idx = Arrays.asList(0, 1, 2);
         Collections.shuffle(idx, random);
         int[][] tmp = new int[3][GameBoard.size];
         for (int i = 0; i < 3; i++) {
             System.arraycopy(getRow(board, startRow + i), 0, tmp[i], 0, GameBoard.size);
         }
         for (int i = 0; i < 3; i++) {
-            setRow(board, startRow + i, tmp[idx.get(i) - startRow]);
+            setRow(board, startRow + i, tmp[idx.get(i)]);
         }
     }
 
     private void permuteColsInStack(GameBoard board, int startCol) {
-        List<Integer> idx = Arrays.asList(startCol, startCol + 1, startCol + 2);
+        List<Integer> idx = Arrays.asList(0, 1, 2);
         Collections.shuffle(idx, random);
+
         int[][] tmp = new int[GameBoard.size][3];
         for (int row = 0; row < GameBoard.size; row++) {
             for (int i = 0; i < 3; i++) {
@@ -122,7 +117,7 @@ public final class Generator {
         }
         for (int row = 0; row < GameBoard.size; row++) {
             for (int i = 0; i < 3; i++) {
-                board.set(row, startCol + i, tmp[row][idx.get(i) - startCol]);
+                board.set(row, startCol + i, tmp[row][idx.get(i)]);
             }
         }
     }
@@ -132,16 +127,16 @@ public final class Generator {
     }
 
     private void setRow(GameBoard board, int row, int[] values) {
-        for (int c = 0; c < GameBoard.size; c++) {
-            board.set(row, c, values[c]);
+        for (int column = 0; column < GameBoard.size; column++) {
+            board.set(row, column, values[column]);
         }
     }
 
     private int[][] bCopy(GameBoard board) {
         int[][] m = new int[GameBoard.size][GameBoard.size];
-        for (int r = 0; r < GameBoard.size; r++) {
-            for (int c = 0; c < GameBoard.size; c++) {
-                m[r][c] = board.get(r, c);
+        for (int row = 0; row < GameBoard.size; row++) {
+            for (int column = 0; column < GameBoard.size; column++) {
+                m[row][column] = board.get(row, column);
             }
         }
         return m;

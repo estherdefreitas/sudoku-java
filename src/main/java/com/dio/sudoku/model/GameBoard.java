@@ -114,6 +114,12 @@ public class GameBoard {
         return board;
     }
 
+    public void copyFrom(GameBoard otherBoard) {
+        for (int row = 0; row < 9; row++) {
+            System.arraycopy(otherBoard.boardCell[row], 0, this.boardCell[row], 0, 9);
+        }
+    }
+
     public Set<Integer> candidates(int row, int col) {
         if (boardCell[row][col] != 0) {
             return Set.of();
