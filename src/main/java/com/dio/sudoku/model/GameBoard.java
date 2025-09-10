@@ -6,8 +6,8 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class GameBoard {
-    private final int[][] boardCell;
     public static final int size = 9;
+    private final int[][] boardCell;
 
     public GameBoard() {
         this.boardCell = new int[size][size];
@@ -26,8 +26,8 @@ public class GameBoard {
     }
 
     public void clear() {
-        for (int r = 0; r < size; r++) {
-            Arrays.fill(boardCell[r], 0);
+        for (int row = 0; row < size; row++) {
+            Arrays.fill(boardCell[row], 0);
         }
     }
 
@@ -36,13 +36,13 @@ public class GameBoard {
             return true;
         }
 
-        for (int c = 0; c < 9; c++){
-            if (boardCell[row][c] == value && c != column) {
+        for (int col = 0; col < 9; col++) {
+            if (boardCell[row][col] == value && col != column) {
                 return false;
             }
         }
 
-        for (int r = 0; r < 9; r++){
+        for (int r = 0; r < 9; r++) {
             if (boardCell[r][column] == value && r != row) {
                 return false;
             }
@@ -52,8 +52,8 @@ public class GameBoard {
         int bc = (column / 3) * 3;
 
         for (int r = br; r < br + 3; r++) {
-            for (int c = bc; c < bc + 3; c++) {
-                if (boardCell[r][c] == value && (r != row || c != column)) {
+            for (int col = bc; col < bc + 3; col++) {
+                if (boardCell[r][col] == value && (r != row || col != column)) {
                     return false;
                 }
             }
@@ -69,7 +69,7 @@ public class GameBoard {
                 if (value == 0) {
                     continue;
                 }
-                if (seen[value]){
+                if (seen[value]) {
                     return false;
                 }
                 seen[value] = true;
@@ -88,36 +88,32 @@ public class GameBoard {
                 seen[value] = true;
             }
         }
-        for (int br = 0; br < 9; br += 3) for (int bc = 0; bc < 9; bc += 3) {
-            boolean[] seen = new boolean[10];
-            for (int row = br; row < br + 3; row++) {
-                for (int column = bc; column < bc + 3; column++) {
-                    int value = boardCell[row][column];
-                    if (value == 0) {
-                        continue;
+        for (int br = 0; br < 9; br += 3)
+            for (int bc = 0; bc < 9; bc += 3) {
+                boolean[] seen = new boolean[10];
+                for (int row = br; row < br + 3; row++) {
+                    for (int column = bc; column < bc + 3; column++) {
+                        int value = boardCell[row][column];
+                        if (value == 0) {
+                            continue;
+                        }
+                        if (seen[value]) {
+                            return false;
+                        }
+                        seen[value] = true;
                     }
-                    if (seen[value]) {
-                        return false;
-                    }
-                    seen[value] = true;
                 }
             }
-        }
         return true;
     }
 
+
     public GameBoard copy() {
         GameBoard board = new GameBoard();
-        for (int row=0;row<size;row++) {
-            System.arraycopy(boardCell[row],0,board.boardCell[row],0,size);
+        for (int row = 0; row < size; row++) {
+            System.arraycopy(boardCell[row], 0, board.boardCell[row], 0, size);
         }
         return board;
-    }
-
-    public void copyFrom(GameBoard otherBoard) {
-        for (int row = 0; row < 9; row++) {
-            System.arraycopy(otherBoard.boardCell[row], 0, this.boardCell[row], 0, 9);
-        }
     }
 
     public Set<Integer> candidates(int row, int col) {
@@ -139,9 +135,9 @@ public class GameBoard {
             }
         }
         Set<Integer> cand = new LinkedHashSet<>();
-        for (int v = 1; v <= 9; v++) {
-            if (!used[v]) {
-                cand.add(v);
+        for (int value = 1; value <= 9; value++) {
+            if (!used[value]) {
+                cand.add(value);
             }
         }
         return cand;

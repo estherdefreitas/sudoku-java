@@ -1,9 +1,6 @@
 package com.dio.sudoku.ui;
 
-import com.dio.sudoku.model.Difficulty;
-import com.dio.sudoku.model.GameBoard;
-import com.dio.sudoku.model.Generator;
-import com.dio.sudoku.model.Solver;
+import com.dio.sudoku.model.*;
 
 import javax.swing.*;
 import javax.swing.border.Border;
@@ -14,7 +11,7 @@ import java.awt.event.KeyEvent;
 
 public final class SudokuFrame extends JFrame {
     private GameBoard board = new GameBoard();
-    private final JTextField[][] boardCells = new JTextField[9][9];
+    private final JTextField[][] boardCells = new JTextField[GameBoard.size][GameBoard.size];
 
 
     private final Solver solver = new Solver();
@@ -89,49 +86,25 @@ public final class SudokuFrame extends JFrame {
         JButton newGame = new JButton("New game");
         newGame.addActionListener(e -> newGame());
 
-        JButton solveBtn = new JButton("Solution");
-        solveBtn.addActionListener(e -> {
-            GameBoard copy = board.copy();
-            if (solver.solve(copy)) {
-                board = copy;
-                updateGridFromBoard(false);
-            } else {
-                JOptionPane.showMessageDialog(this, "Problem to solve");
-            }
-        });
-
         JPanel p = new JPanel();
         p.add(newGame);
-        p.add(solveBtn);
         return p;
     }
 
     private void newGame() {
         board = generator.generate(difficulty);
-        updateGridFromBoard(true);
+        updateGridFromBoard();
     }
 
-    private void updateGridFromBoard(boolean lockGivens) {
-        for (int r = 0; r < GameBoard.size; r++) {
-            for (int c = 0; c < GameBoard.size; c++) {
-                int v = board.get(r, c);
-                JTextField tf = boardCells[r][c];
-                if (v == 0) {
-                    tf.setText("");
-                    tf.setEditable(true);
-                    tf.setForeground(Color.BLUE);
-                    tf.setBackground(Color.WHITE);
-                } else {
-                    tf.setText(String.valueOf(v));
-                    tf.setForeground(Color.BLACK);
-                    if (lockGivens) {
-                        tf.setEditable(false);
-                        tf.setBackground(new Color(245,245,245));
-                    } else {
-                        tf.setEditable(false);
-                        tf.setBackground(Color.WHITE);
-                    }
-                }
+    private void updateGridFromBoard() {
+        for (int row = 0; row < GameBoard.size; row++) {
+            for (int column = 0; column < GameBoard.size; column++) {
+                int value = board.get(row, column);
+                JTextField tf = boardCells[row][column];
+                tf.setText(value == 0 ? "" : String.valueOf(value));
+                tf.setEditable(value == 0);
+                tf.setForeground(Color.BLACK);
+                tf.setBackground(Color.WHITE);
             }
         }
     }
