@@ -8,6 +8,7 @@ This project implements a **Sudoku application** in Java with **Swing GUI**.
   - A **solver** that uses backtracking enhanced with **MRV (Minimum Remaining Values)** heuristic.
 - ✅ Interactive GUI (Swing).
   - A **Swing-based UI** to play Sudoku e generate new puzzles.
+  - Instant feedback through the GUI.
 
 ## Project structure
 
@@ -22,13 +23,18 @@ sudoku-java/
    │  └─ java/
    │     └─ com/dio/sudoku/
    │         ├─ Application.java                // launcher
-   │         └─ model/
-   │            ├─ Difficulty.java
-   │            ├─ GameBoard.java
-   │            ├─ Generator.java
-   │            ├─ Solver.java
-   │            ├─ Printer.java
-   │            └─ Solver.java
+   │         ├── model
+   │         │    ├── GameBoard.java
+   │         │    └── Cell.java
+   │         ├── service
+   │         │    ├── Generator.java
+   │         │    ├── Solver.java
+   │         │    └── Printer.java
+   │         └── ui
+   │              ├── SudokuFrame.java
+   │              └── WelcomeFrame.java
+   │         
+   │         
    └─ test/
       └─ java/
          └─ com/dio/sudoku/
